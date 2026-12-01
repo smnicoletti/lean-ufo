@@ -8322,17 +8322,9 @@ theorem checkAxDistanceTriangle_eq_legacy (M : FiniteModel4) :
             (M.distance x y r0 w && M.distance y z r1 w &&
               M.distance x z r2 w && M.distanceSum r0 r1 s w)
             (M.distanceGreaterEq s r2 w))))))))) := by
-  unfold checkAxDistanceTriangle checkAxDistanceTriangleCosted
-  rw [allThingsEvalCosted_value]; congr 1; funext x
-  rw [allThingsEvalCosted_value]; congr 1; funext y
-  rw [allThingsEvalCosted_value]; congr 1; funext z
-  rw [allThingsEvalCosted_value]; congr 1; funext r0
-  rw [allThingsEvalCosted_value]; congr 1; funext r1
-  rw [allThingsEvalCosted_value]; congr 1; funext r2
-  rw [allThingsEvalCosted_value]; congr 1; funext s
-  rw [allWorldsEvalCosted_value]; congr 1; funext w
-  rw [Complexity.Costed.implies_value, distanceTriangleAntecedentCosted_value]
-  rfl
+  simp only [checkAxDistanceTriangle, checkAxDistanceTriangleCosted,
+    allThingsEvalCosted_value, allWorldsEvalCosted_value, Complexity.Costed.implies_value,
+    distanceTriangleAntecedentCosted_value, Complexity.Costed.tick, impliesB]
 
 theorem distanceTriangleAntecedentCosted_cost_le (M : FiniteModel4)
     (x y z r0 r1 r2 s : Fin M.thingCount) (w : Fin M.worldCount) :

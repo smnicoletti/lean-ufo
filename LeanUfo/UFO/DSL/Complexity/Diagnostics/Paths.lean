@@ -150,7 +150,7 @@ private theorem RoutingRank.route {state : WarshallState n} (valid : RoutingRank
         (start :: tail).getLast? = some target := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
         intro start hrank hreach
         by_cases same : start = target
         · exact ⟨[], by simp, by simp, by simp [same]⟩

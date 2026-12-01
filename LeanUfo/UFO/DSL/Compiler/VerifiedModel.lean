@@ -1,3 +1,4 @@
+import Batteries.Tactic.OpenPrivate
 import LeanUfo.UFO.DSL.Complexity.Tables
 
 /-!
